@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">DoomScroll</string>
+    <string name="accessibility_service_label">DoomScroll Tracker</string>
+    <string name="accessibility_service_description">Monitors scrolling events globally to count user swiping actions in real time. This service runs completely offline and operates strictly on anonymous event coordinates; it has no permission to retrieve screen content, read keystrokes, or collect personal data.</string>
+    
+    <string name="notification_channel_name">Scroll Tracker Background Service</string>
+    <string name="notification_channel_desc">Keeps the scroll counter bubble running on top of all applications.</string>
+    <string name="notification_title">Scroll Counter Active</string>
+    <string name="notification_text">Counting your scroll gestures in the background.</string>
+    <string name="notification_action_stop">Stop Tracking</string>
+    <string name="app_name_scroll_format">%1$d scrolls</string>
+</resources>

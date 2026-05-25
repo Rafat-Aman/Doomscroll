@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="280dp"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/surface"
+    app:cardElevation="16dp"
+    app:contentPadding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header Title and Close -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Current Session"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true" />
+
+            <ImageView
+                android:id="@+id/btn_close_dialog"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_close"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="4dp"
+                android:contentDescription="Close dialog" />
+        </RelativeLayout>
+
+        <!-- Divider Line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/border"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Total Sessions Card Widget -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface_variant"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp">
+            
+            <TextView
+                android:id="@+id/txt_dialog_total_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Total Session Scrolls"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:layout_alignParentStart="true" />
+                
+            <TextView
+                android:id="@+id/txt_dialog_total_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/secondary"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_alignParentStart="true"
+                android:layout_below="@id/txt_dialog_total_label"
+                android:layout_marginTop="4dp" />
+        </RelativeLayout>
+
+        <!-- Dynamic/Predefined Rows -->
+        <!-- Instagram Row -->
+        <RelativeLayout
+            android:id="@+id/row_instagram"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:padding="6dp">
+            
+            <View
+                android:id="@+id/indicator_instagram"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/shape_dot"
+                android:backgroundTint="@color/accent"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true" />
+                
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Instagram"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:layout_toEndOf="@id/indicator_instagram"
+                android:layout_marginStart="8dp"
+                android:layout_centerVertical="true" />
+                
+            <TextView
+                android:id="@+id/val_instagram"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <!-- TikTok Row -->
+        <RelativeLayout
+            android:id="@+id/row_tiktok"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:padding="6dp">
+            
+            <View
+                android:id="@+id/indicator_tiktok"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/shape_dot"
+                android:backgroundTint="@color/secondary"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true" />
+                
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TikTok"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:layout_toEndOf="@id/indicator_tiktok"
+                android:layout_marginStart="8dp"
+                android:layout_centerVertical="true" />
+                
+            <TextView
+                android:id="@+id/val_tiktok"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <!-- YouTube Row -->
+        <RelativeLayout
+            android:id="@+id/row_youtube"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:padding="6dp">
+            
+            <View
+                android:id="@+id/indicator_youtube"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/shape_dot"
+                android:backgroundTint="@color/error"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true" />
+                
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="YouTube"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:layout_toEndOf="@id/indicator_youtube"
+                android:layout_marginStart="8dp"
+                android:layout_centerVertical="true" />
+                
+            <TextView
+                android:id="@+id/val_youtube"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <!-- Other Apps Row -->
+        <RelativeLayout
+            android:id="@+id/row_other"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:padding="6dp">
+            
+            <View
+                android:id="@+id/indicator_other"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/shape_dot"
+                android:backgroundTint="@color/primary"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true" />
+                
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Other Apps"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:layout_toEndOf="@id/indicator_other"
+                android:layout_marginStart="8dp"
+                android:layout_centerVertical="true" />
+                
+            <TextView
+                android:id="@+id/val_other"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <!-- View Full App Control Button -->
+        <Button
+            android:id="@+id/btn_open_dashboard"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="Open Dashboard"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            android:backgroundTint="@color/primary"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="8dp" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
