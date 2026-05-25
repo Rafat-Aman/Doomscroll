@@ -21,6 +21,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
+import com.doomscroll.counter.DoomScrollState
 import com.doomscroll.counter.MainActivity
 import com.doomscroll.counter.R
 import com.doomscroll.counter.data.ScrollRepository
@@ -63,6 +64,7 @@ class ScrollCounterService : Service() {
             startForegroundServiceNotification()
             createFloatingBubble()
             observeScrollStats()
+            observeForegroundApp()
         }
 
         return START_STICKY
@@ -140,11 +142,35 @@ class ScrollCounterService : Service() {
         }
 
         setupBubbleTouchListener()
+        // Bubble starts detached from window; showBubble() attaches it when a tracked app is active
+    }
+
+    private fun showBubble() {
+        val view = bubbleView ?: return
+        if (view.parent != null) return
         try {
-            windowManager.addView(bubbleView, bubbleParams)
+            windowManager.addView(view, bubbleParams)
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to add bubble to window", e)
-            bubbleView = null
+            Log.e(TAG, "Failed to show bubble", e)
+        }
+    }
+
+    private fun hideBubble() {
+        dismissStatsDialog()
+        val view = bubbleView ?: return
+        if (view.parent == null) return
+        try {
+            windowManager.removeView(view)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to hide bubble", e)
+        }
+    }
+
+    private fun observeForegroundApp() {
+        serviceScope.launch {
+            DoomScrollState.activeForegroundPackage.collectLatest { pkg ->
+                if (pkg != null) showBubble() else hideBubble()
+            }
         }
     }
 
