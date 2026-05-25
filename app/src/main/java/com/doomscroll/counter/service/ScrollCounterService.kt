@@ -10,6 +10,8 @@ import android.content.Intent
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.IBinder
+import android.provider.Settings
+import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -111,6 +113,11 @@ class ScrollCounterService : Service() {
     }
 
     private fun createFloatingBubble() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
+            Log.w(TAG, "SYSTEM_ALERT_WINDOW permission not granted — cannot show bubble")
+            return
+        }
+
         bubbleView = LayoutInflater.from(this).inflate(R.layout.layout_floating_bubble, null)
 
         val overlayType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -124,18 +131,21 @@ class ScrollCounterService : Service() {
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             overlayType,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
         ).apply {
-            gravity = Gravity.TOP or Gravity.START
+            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
             x = 0
-            y = 300
+            y = 80
         }
 
         setupBubbleTouchListener()
-        windowManager.addView(bubbleView, bubbleParams)
+        try {
+            windowManager.addView(bubbleView, bubbleParams)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to add bubble to window", e)
+            bubbleView = null
+        }
     }
 
     private fun setupBubbleTouchListener() {
@@ -167,7 +177,7 @@ class ScrollCounterService : Service() {
                     if (isDragging) {
                         params.x = initialX + dx.toInt()
                         params.y = initialY + dy.toInt()
-                        windowManager.updateViewLayout(view, params)
+                        try { windowManager.updateViewLayout(view, params) } catch (_: Exception) {}
                     }
                     true
                 }
@@ -285,9 +295,7 @@ class ScrollCounterService : Service() {
 
     private fun updateBubbleBadge(sessionCount: Int) {
         val view = bubbleView ?: return
-        val badge = view.findViewById<TextView>(R.id.txt_scroll_badge)
-        badge.text = sessionCount.toString()
-        badge.visibility = if (sessionCount > 0) View.VISIBLE else View.GONE
+        view.findViewById<TextView>(R.id.txt_scroll_count).text = sessionCount.toString()
     }
 
     private fun updateStatsDialogUI(stats: ScrollStats) {
@@ -323,6 +331,7 @@ class ScrollCounterService : Service() {
     }
 
     companion object {
+        private const val TAG = "ScrollCounterService"
         const val NOTIFICATION_ID = 88123
         const val ACTION_STOP_TRACKING = "com.doomscroll.counter.ACTION_STOP_TRACKING"
 
